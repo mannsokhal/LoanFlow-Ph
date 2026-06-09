@@ -29,7 +29,7 @@ export default function AdminOverview() {
   const chartData = portfolio.monthlyDisbursements.map((d, i) => ({
     month: d.month,
     disbursed: d.amount / 1_000_000,
-    collected: portfolio.monthlyCollections[i]?.amount / 1_000_000 ?? 0,
+    collected: (portfolio.monthlyCollections[i]?.amount ?? 0) / 1_000_000,
   }));
 
   const agingData = [
